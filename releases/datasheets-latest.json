@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-09-12T00:02:40.988069+00:00",
+  "generated_at": "2026-12-04T16:13:53.639258+00:00",
   "snapshot_date": "latest",
   "templates": {
     "scs": {
@@ -13618,7 +13618,7 @@
           "discussion_links_list": "",
           "contribute_links_list": "",
           "datasheet_authors_list": "* Elwin Huaman &lt;elwin.huaman@hotmail.com&gt;",
-          "citation_description": "If you use this dataset in your research, please cite the following publication:\n\n```bibtex\n    @inproceedings{HuamanHHQ25,\n    author       = {Elwin Huaman and\n                    Jorge Luis Huaman and\n                    Wendi Huaman and\n                    Ninfa Quispe},\n    title        = {Quechua Speech Datasets in Common Voice: The Case of Puno Quechua},\n    booktitle    = {Information Management and Big Data - 12th Annual International Conference, SIMBig 2025, Lima, Peru, October 29-31, 2025, Proceedings},\n    series       = {Communications in Computer and Information Science},  \n    publisher    = {Springer},\n    year         = {2025},\n    }\n```",
+          "citation_description": "If you use this data in your research, please cite the following papers:\n\n```bibtex\n    @inproceedings{HuamanGCK2026,\n    title         = {Building Community-Centred {NLP} Resources for {P}uno {Q}uechua},\n    author        = {Huaman, Elwin  and\n                      Gamarra Lafuente, Adrian  and\n                      Cordova, Johanna  and\n                      Korhonen, Anna},\n    booktitle     = {Proceedings of the Sixth Workshop on {NLP} for Indigenous Languages of the {A}mericas ({A}mericas{NLP})},\n    month         = {jul},\n    year          = {2026},\n    address       = {San Diego, California, USA},\n    publisher     = {Association for Computational Linguistics},\n    url           = {https://aclanthology.org/2026.americasnlp-6.13/},\n    doi           = {10.18653/v1/2026.americasnlp-6.13},\n    pages         = {147--152},\n    ISBN          = {979-8-89176-415-6}\n    }\n\n    @inproceedings{HuamanHHQ2026,\n    author       = {Elwin Huaman and\n                    Jorge Luis Huaman and\n                    Wendi Huaman and\n                    Ninfa Quispe},\n    title        = {Quechua Speech Datasets in Common Voice: The Case of Puno Quechua},\n    booktitle    = {Proceedings of the Information Management and Big Data (SIMBig 2025), Lima, Peru, October 29-31, 2025},\n    year         = {2026},\n    publisher    = {Springer Nature Switzerland},\n    pages        = {184--193},\n    isbn         = {978-3-032-20322-9},\n    series       = {Communications in Computer and Information Science}\n    }\n```",
           "funding_description": "This dataset was partially funded by the *Open Multilingual Speech Fund* managed by Mozilla Common Voice."
         }
       },
