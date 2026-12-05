@@ -62,6 +62,11 @@ The changelog has two sections:
 - Added template-level auto placeholders (`{{*_STATS}}`) adjacent to community field placeholders
 - Bundler fills stats when available; unfilled placeholders are stripped (no bundler changes needed)
 
+#### Locale Extras
+
+- Fixed: SPS `pt-BR` (Brazilian Portuguese) and `ts-MZ` (Xichangana) compiled with empty names, so their datasheet titles rendered as `# ** &mdash;  (pt-BR)`. Both are now in `metadata/locale-extras.json`; `releases/datasheets-2026-12-04.json` is recompiled with them
+- Fixed: `el-CY` and `ms-MY` native names were English (`Cypriot Greek`, `Bahasa Malay`); now `Κυπριακά Ελληνικά` and `Bahasa Melayu`, the names the MDC uploader already sends
+
 ---
 
 ## datasheets-2025-12-05

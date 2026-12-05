@@ -1,9 +1,9 @@
 {
-  "_comment": "Locales not present in the Common Voice languagedata API. These are merged into the API snapshot at compile time. Same field schema as API snapshot records.",
+  "_comment": "Spontaneous Speech locale codes that the Common Voice languagedata API does not list as locales (at most as a variant of a locale). Merged into the API snapshot at compile time so their datasheets get names. Same field schema as API snapshot records; only english_name, native_name and text_direction are read. Keep in step with LanguageRegistry.EXTRAS in common-voice bundler/uploader/src/mdc_uploader/language.py.",
   "el-CY": {
     "code": "el-CY",
     "english_name": "Cypriot Greek",
-    "native_name": "Cypriot Greek",
+    "native_name": "Κυπριακά Ελληνικά",
     "text_direction": "LTR",
     "is_contributable": 0,
     "is_translated": 0,
@@ -14,7 +14,29 @@
   "ms-MY": {
     "code": "ms-MY",
     "english_name": "Bahasa Malay",
-    "native_name": "Bahasa Malay",
+    "native_name": "Bahasa Melayu",
+    "text_direction": "LTR",
+    "is_contributable": 0,
+    "is_translated": 0,
+    "target_sentence_count": 0,
+    "variants": [],
+    "predefined_accents": []
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "english_name": "Brazilian Portuguese",
+    "native_name": "português brasileiro",
+    "text_direction": "LTR",
+    "is_contributable": 0,
+    "is_translated": 0,
+    "target_sentence_count": 0,
+    "variants": [],
+    "predefined_accents": []
+  },
+  "ts-MZ": {
+    "code": "ts-MZ",
+    "english_name": "Xichangana",
+    "native_name": "Xichangana",
     "text_direction": "LTR",
     "is_contributable": 0,
     "is_translated": 0,
