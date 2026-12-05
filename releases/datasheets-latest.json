@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-05T02:08:26.038188+00:00",
+  "generated_at": "2026-12-05T03:04:28.074628+00:00",
   "snapshot_date": "latest",
   "templates": {
     "scs": {
@@ -2691,7 +2691,7 @@
       "el-CY": {
         "template_language": "en",
         "metadata": {
-          "native_name": "Cypriot Greek",
+          "native_name": "Κυπριακά Ελληνικά",
           "english_name": "Cypriot Greek",
           "funding": "omsf",
           "text_direction": "LTR"
@@ -6957,7 +6957,7 @@
       "ms-MY": {
         "template_language": "en",
         "metadata": {
-          "native_name": "Bahasa Malay",
+          "native_name": "Bahasa Melayu",
           "english_name": "Bahasa Malay",
           "funding": "",
           "text_direction": "LTR"
@@ -8498,6 +8498,33 @@
         "metadata": {
           "native_name": "Português",
           "english_name": "Portuguese",
+          "funding": "",
+          "text_direction": "LTR"
+        },
+        "community_fields": {
+          "language_description": "",
+          "variant_description": "",
+          "accents_description": "",
+          "text_corpus_description": "",
+          "writing_system_description": "",
+          "alphabet_table": "",
+          "sources_list": "",
+          "text_domain_description": "",
+          "processing_description": "",
+          "recommended_postprocessing_description": "",
+          "community_links_list": "",
+          "discussion_links_list": "",
+          "contribute_links_list": "",
+          "datasheet_authors_list": "",
+          "citation_description": "",
+          "funding_description": ""
+        }
+      },
+      "pt-BR": {
+        "template_language": "en",
+        "metadata": {
+          "native_name": "português brasileiro",
+          "english_name": "Brazilian Portuguese",
           "funding": "",
           "text_direction": "LTR"
         },
@@ -10950,6 +10977,33 @@
           "funding_description": ""
         }
       },
+      "ts-MZ": {
+        "template_language": "en",
+        "metadata": {
+          "native_name": "Xichangana",
+          "english_name": "Xichangana",
+          "funding": "",
+          "text_direction": "LTR"
+        },
+        "community_fields": {
+          "language_description": "",
+          "variant_description": "",
+          "accents_description": "",
+          "text_corpus_description": "",
+          "writing_system_description": "",
+          "alphabet_table": "",
+          "sources_list": "",
+          "text_domain_description": "",
+          "processing_description": "",
+          "recommended_postprocessing_description": "",
+          "community_links_list": "",
+          "discussion_links_list": "",
+          "contribute_links_list": "",
+          "datasheet_authors_list": "",
+          "citation_description": "",
+          "funding_description": ""
+        }
+      },
       "tt": {
         "template_language": "en",
         "metadata": {
@@ -12809,7 +12863,7 @@
       "el-CY": {
         "template_language": "en",
         "metadata": {
-          "native_name": "Cypriot Greek",
+          "native_name": "Κυπριακά Ελληνικά",
           "english_name": "Cypriot Greek",
           "funding": "omsf",
           "text_direction": "LTR"
@@ -13673,7 +13727,7 @@
       "ms-MY": {
         "template_language": "en",
         "metadata": {
-          "native_name": "Bahasa Malay",
+          "native_name": "Bahasa Melayu",
           "english_name": "Bahasa Malay",
           "funding": "",
           "text_direction": "LTR"
@@ -13913,9 +13967,10 @@
       "pt-BR": {
         "template_language": "en",
         "metadata": {
-          "native_name": "",
-          "english_name": "",
-          "funding": ""
+          "native_name": "português brasileiro",
+          "english_name": "Brazilian Portuguese",
+          "funding": "",
+          "text_direction": "LTR"
         },
         "community_fields": {
           "language_description": "",
@@ -14440,9 +14495,10 @@
       "ts-MZ": {
         "template_language": "en",
         "metadata": {
-          "native_name": "",
-          "english_name": "",
-          "funding": ""
+          "native_name": "Xichangana",
+          "english_name": "Xichangana",
+          "funding": "",
+          "text_direction": "LTR"
         },
         "community_fields": {
           "language_description": "",
