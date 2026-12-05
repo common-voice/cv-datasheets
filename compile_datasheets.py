@@ -619,7 +619,8 @@ def diff_releases(current_path: Path, previous_path: Path) -> str:
     """
     Compare two compiled release JSONs and return a markdown changelog entry.
 
-    Reports: new locales, removed locales, locales with updated community content.
+    Reports: new locales, removed locales, locales with updated community content
+    or metadata (names, funding, text direction; listed as `metadata.<key>`).
     """
     with open(previous_path, encoding="utf-8") as f:
         prev = json.load(f)
@@ -647,7 +648,7 @@ def diff_releases(current_path: Path, previous_path: Path) -> str:
         removed = sorted(prev_locales - curr_locales)
         common = sorted(prev_locales & curr_locales)
 
-        # Find locales with changed community content
+        # Find locales with changed community content or metadata
         updated: list[tuple[str, list[str]]] = []
         for loc in common:
             prev_cf = prev["locales"][mod][loc].get("community_fields", {})
@@ -658,6 +659,11 @@ def diff_releases(current_path: Path, previous_path: Path) -> str:
                 cv = curr_cf.get(key, "")
                 if pv != cv:
                     changed.append(key)
+            prev_md = prev["locales"][mod][loc].get("metadata", {})
+            curr_md = curr["locales"][mod][loc].get("metadata", {})
+            for key in sorted(set(prev_md) | set(curr_md)):
+                if prev_md.get(key, "") != curr_md.get(key, ""):
+                    changed.append(f"metadata.{key}")
             if changed:
                 updated.append((loc, changed))
 
@@ -671,7 +677,7 @@ def diff_releases(current_path: Path, previous_path: Path) -> str:
                 f"- {len(removed)} removed: " f"{', '.join(f'`{r}`' for r in removed)}"
             )
         if updated:
-            lines.append(f"- {len(updated)} updated content:")
+            lines.append(f"- {len(updated)} updated:")
             for loc, fields in updated:
                 fields_str = ", ".join(fields)
                 lines.append(f"  - `{loc}`: {fields_str}")
