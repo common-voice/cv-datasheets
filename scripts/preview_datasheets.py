@@ -621,8 +621,18 @@ def main() -> None:
     # Load shared data once
     print("Loading API snapshot...", file=sys.stderr)
     api_snapshot = load_api_snapshot()
+    # Every source above, live fetch and cache included, needs the extras the compiler merges
+    compiler.merge_locale_extras(api_snapshot)
     with redirect_stdout(io.StringIO()):
         template_langs, funding, sps_locales = compiler.load_metadata(api_snapshot)
+    unnamed = compiler.unnamed_sps_locales(api_snapshot.get("locales", {}), sps_locales)
+    if unnamed:
+        print(
+            f"  WARNING: SPS locales without a name: {', '.join(unnamed)}. "
+            f"Add them to {compiler.LOCALE_EXTRAS_PATH.relative_to(compiler.REPO_ROOT)}; "
+            "compile_datasheets.py refuses to compile until then.",
+            file=sys.stderr,
+        )
 
     with open(compiler.FIELD_MAP_PATH, encoding="utf-8") as f:
         field_map = json.load(f)

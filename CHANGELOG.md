@@ -66,6 +66,8 @@ The changelog has two sections:
 
 - Fixed: SPS `pt-BR` (Brazilian Portuguese) and `ts-MZ` (Xichangana) compiled with empty names, so their datasheet titles rendered as `# ** &mdash;  (pt-BR)`. Both are now in `metadata/locale-extras.json`; `releases/datasheets-2026-12-04.json` is recompiled with them
 - Fixed: `el-CY` and `ms-MY` native names were English (`Cypriot Greek`, `Bahasa Malay`); now `Κυπριακά Ελληνικά` and `Bahasa Melayu`, the names the MDC uploader already sends
+- `compile_datasheets.py` stops with an error when an SPS locale has no English or native name, naming the codes to add to `locale-extras.json`
+- `preview_datasheets.py` merges `locale-extras.json` for every snapshot source (it did only for the committed-snapshot fallback, so live and cached previews of these locales had no names) and warns about SPS locales without a name
 
 ---
 

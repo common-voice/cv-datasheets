@@ -40,7 +40,7 @@ cv-datasheets/
 │
 ├── metadata/                   Static data files
 │   ├── api-snapshots/            Timestamped API snapshots (language names, variants, accents)
-│   ├── locale-extras.json        Locales not in API (el-CY, ms-MY)
+│   ├── locale-extras.json        SPS codes not in API (el-CY, ms-MY, pt-BR, ts-MZ)
 │   ├── template-languages.json   Non-"en" template overrides
 │   └── funding.tsv               OMSF-funded locales
 │
@@ -125,7 +125,7 @@ Language metadata comes from a snapshot of the Common Voice APIs, fetched by `sc
 
 The snapshot is stored in `metadata/api-snapshots/languagedata-{YYYYMMDD}.json` and passed to the compile script via `--api-snapshot`.
 
-**Locale extras:** Regional codes not present in the API (e.g. `el-CY`, `ms-MY`) are defined in `metadata/locale-extras.json` and merged into the snapshot at load time.
+**Locale extras:** SPS locale codes the SCS API does not list as locales (`el-CY`, `ms-MY`, `pt-BR`, `ts-MZ`; `pt-BR` and `ts-MZ` exist there only as variants of `pt` and `ts`) are defined in `metadata/locale-extras.json` and merged into the snapshot at load time. Only `english_name`, `native_name` and `text_direction` are read; the other fields mirror the API record shape. Because SCS takes every snapshot locale, these codes also get (unused) SCS entries. When SPS adds such a code, add it here and to the uploader's `LanguageRegistry.EXTRAS` (common-voice `bundler/uploader/src/mdc_uploader/language.py`) with the same names; `compile_datasheets.py` fails on an SPS locale without a name.
 
 **Template languages:** Auto-discovered from `templates/i18n/*.json` -- the compile script checks for `header_intro_scs`/`header_intro_sps` keys to determine modality support. Default locale mapping is `en`; non-English overrides are in `metadata/template-languages.json` (currently 13 locales using `es`).
 

@@ -74,7 +74,7 @@ The compile script derives its locale lists from the API snapshot:
 
 - **SCS locales** -- all locales in the snapshot (428+), including non-contributable ones
 - **SPS locales** -- from the snapshot's `sps_locales` array (fetched from SPS API)
-- **Edge cases** -- `metadata/locale-extras.json` provides entries for locales not in the API (e.g. `el-CY`, `ms-MY` regional codes)
+- **Edge cases** -- `metadata/locale-extras.json` names the SPS codes the API does not list as locales (`el-CY`, `ms-MY`, `pt-BR`, `ts-MZ`). The compile stops if an SPS locale has no name; add the code there (and to the uploader's `LanguageRegistry.EXTRAS`)
 
 There is no need to maintain a manual locale list. Any locale present in the API snapshot will get a datasheet entry.
 

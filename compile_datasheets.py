@@ -146,20 +146,45 @@ def load_api_snapshot(path: Path) -> dict:
     )
     print(f"    fetched: {meta.get('fetched_at', 'unknown')}")
 
-    # Merge locale-extras (locales not in the API, e.g. regional codes)
-    if LOCALE_EXTRAS_PATH.exists():
-        with open(LOCALE_EXTRAS_PATH, encoding="utf-8") as f:
-            extras = json.load(f)
-        extras.pop("_comment", None)
-        merged = 0
-        for code, entry in extras.items():
-            if code not in locales:
-                locales[code] = entry
-                merged += 1
-        if merged:
-            print(f"    + {merged} from locale-extras.json")
+    merged = merge_locale_extras(data)
+    if merged:
+        print(f"    + {merged} from locale-extras.json")
 
     return data
+
+
+def merge_locale_extras(snapshot: dict) -> int:
+    """Add metadata/locale-extras.json entries the snapshot's locales lack.
+
+    The extras name SPS locale codes the SCS languagedata API does not list as
+    locales (el-CY, pt-BR, ...). API entries win. Returns how many were added.
+    """
+    if not LOCALE_EXTRAS_PATH.exists():
+        return 0
+    with open(LOCALE_EXTRAS_PATH, encoding="utf-8") as f:
+        extras = json.load(f)
+    extras.pop("_comment", None)
+    locales = snapshot.setdefault("locales", {})
+    merged = 0
+    for code, entry in extras.items():
+        if code not in locales:
+            locales[code] = entry
+            merged += 1
+    return merged
+
+
+def unnamed_sps_locales(api_locales: dict, sps_locales: set[str]) -> list[str]:
+    """SPS locales without an English or native name.
+
+    Their datasheet title would render empty. The fix is an entry in
+    metadata/locale-extras.json (and in the uploader's LanguageRegistry.EXTRAS).
+    """
+    unnamed = []
+    for locale in sorted(sps_locales):
+        entry = api_locales.get(locale) or {}
+        if not entry.get("english_name") or not entry.get("native_name"):
+            unnamed.append(locale)
+    return unnamed
 
 
 def load_metadata(
@@ -474,6 +499,15 @@ def compile_datasheets(
 
     # Load metadata
     template_langs, funding, sps_locales = load_metadata(api_snapshot)
+
+    unnamed = unnamed_sps_locales(api_locales, sps_locales)
+    if unnamed:
+        raise SystemExit(
+            f"Error: SPS locales without a name: {', '.join(unnamed)}. Their datasheet "
+            f"titles would be empty. Add them to {LOCALE_EXTRAS_PATH.relative_to(REPO_ROOT)} "
+            "and to the uploader's LanguageRegistry.EXTRAS (common-voice "
+            "bundler/uploader/src/mdc_uploader/language.py)."
+        )
 
     # Render templates
     print("Rendering templates...")
